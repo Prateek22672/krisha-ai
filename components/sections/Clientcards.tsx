@@ -32,12 +32,12 @@ const STACK_CONFIG = [
 
 export default function ClientCards() {
   const cardsAreaRef = useRef(null);
-  const cardsRef     = useRef([]);
+  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
   const cardLabelRef = useRef(null);
   const isAnimating  = useRef(false);
 
   const [isStacked,  setIsStacked]  = useState(false);
-  const [activeCard, setActiveCard] = useState(null);
+  const [activeCard, setActiveCard] = useState<number | null>(null);
 
   const fanOut = useCallback(() => {
     if (isAnimating.current) return;
@@ -73,7 +73,7 @@ export default function ClientCards() {
     setIsStacked(true);
   }, []);
 
-  const handleHover = useCallback((idx, enter) => {
+  const handleHover = useCallback((idx: number, enter: boolean) => {
     cardsRef.current.forEach((card, i) => {
       if (!card) return;
       if (i === idx) {
